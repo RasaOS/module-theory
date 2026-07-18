@@ -1,0 +1,48 @@
+# Theory Index
+
+The registry of every theory in this project, provided by `rasa.module.theory`.
+Each theory is a folder under this directory with a standard shape (`README.md`,
+`predictions.md`, `challenges.md`, and — in formal verticals — `structure.md`).
+
+- The rules that govern theories live in **`.claude/theory-rules.md`**.
+- The per-project seam (theory root, tag taxonomy, `standing_criteria`,
+  `formal_structure`, promotion target) is **`.claude/theory-canon.md`**.
+- The `/theory` skill (v0.2.0) maintains the roster below.
+
+This index is a **rollup** — each theory's `README.md` frontmatter is the source
+of truth for its origin, status, and tags. When they disagree, the frontmatter
+wins; reconcile to it.
+
+There is no cross-reference-map block here: theory↔theory traversal is
+`rasa.module.research`'s `/xref` when that module is mounted.
+
+## Theories
+
+<!-- One row per theory, in id order. A future /theory new adds a row; a status
+     change updates it. -->
+
+| Id | Theory | Origin | Status | Tags | Statement |
+|----|--------|--------|--------|------|-----------|
+| _(none yet — a theory is a `theories/<slug>/` folder)_ | | | | | |
+
+## Origin legend
+
+`established` · `internal` · `hybrid` — where the claims came from. Orthogonal to
+status: an established theory still enters this corpus at `proposed`; an internal
+theory cannot reach `corroborated` on coherence alone.
+
+## Standing legend
+
+`proposed` → `developing` → `corroborated` ⇄ `challenged` → { `refuted` | `superseded` | `dormant` } → `archived`
+
+- **proposed** — stated, not yet developed or tested.
+- **developing** — actively formulated; predictions derived, evidence gathered.
+- **corroborated** — predictions have held, no live challenge. Standing but
+  **provisional — never "proven."** The ceiling.
+- **challenged** — a live challenge is open (reciprocal with corroborated).
+- **refuted** — a prediction failed decisively. Kept and marked, never deleted.
+- **superseded** — replaced by a successor (directed).
+- **dormant** — parked; carries "what would revive it."
+- **archived** — set aside. Never deleted; ids never recycled.
+
+There is no `true` state — that absence is the philosophy.

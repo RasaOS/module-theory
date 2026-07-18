@@ -1,0 +1,146 @@
+# Theory Canon — project adapter seam
+
+This is the **one file `rasa.module.theory` does not decide for you.** It holds
+the things that genuinely vary per project. It is **project-owned**: seeded once
+at install and never overwritten on Element upgrade. Fill it in.
+
+The portable discipline (the theory node, the origin×standing model, the two
+ledgers, the zero-first-party-evidence rule) lives in `.claude/theory-rules.md`
+and refreshes on upgrade. This seam is where *your project's* specifics go. The
+`/theory` skill (v0.2.0) reads this file, and the **strong-standing move
+hard-stops** if `standing_criteria` (§4) is empty.
+
+---
+
+## 1. `theory_root`
+
+Where theory folders and `INDEX.md` live, relative to the project root.
+
+    theory_root: theories/
+
+<!-- Default `theories/`. Change only if your project keeps theories elsewhere. -->
+
+---
+
+## 2. `tags` — the taxonomy
+
+The controlled vocabulary of theory tags for this project. Keep it small and
+real — tags are for *matching across theories*. **On co-mount with
+`rasa.module.research`, share ONE taxonomy** across both seams; do not maintain
+two.
+
+    tags:
+      # - <tag>            # <one-line meaning>
+
+<!-- Fill with YOUR project's subjects. If research is mounted, point at the same
+     list its research-canon.md uses. A tag not in this list is a deliberate
+     taxonomy change — add it here first. -->
+
+---
+
+## 3. `formal_structure` — the optional formal layer
+
+Whether theories in this vertical carry the formal `structure.md` scaffold
+(`A#` assumptions → derivation → `P#`).
+
+    formal_structure: off        # off | on
+
+<!-- `off` (default) for informal patterns — a geographic regularity, a
+     historical tendency — that have no axiom set. `on` for formal verticals
+     (physics, mathematics, formal economics), where a refuted prediction should
+     trace back to the assumption that must give. -->
+
+---
+
+## 4. `standing_criteria` — what counts as strong standing (REQUIRED)
+
+**Required for the strong-standing move.** Moving a theory to `corroborated`,
+`refuted`, or `superseded` **hard-stops** until this is set. Asserting a theory's
+standing is the one inference the module refuses to make on its own — you define
+the bar for this vertical here.
+
+    standing_criteria:
+      # corroborated: <what evidence lets a theory reach the provisional ceiling>
+      # refuted:      <what counts as decisive failure of a prediction>
+      # superseded:   <what makes a successor replace it>
+      # internal_rule: An internal-origin theory cannot reach `corroborated` on
+      #                internal coherence alone — it requires independent
+      #                external evidence. (This rule is not optional.)
+
+<!-- Example (a formal-physics vertical; delete if it doesn't fit):
+  standing_criteria:
+    corroborated: at least one non-trivial prediction borne out against
+                  independent data, with no open refuting challenge.
+    refuted:      a core (non-peripheral) prediction fails decisively and cannot
+                  be accommodated without abandoning a load-bearing assumption.
+    superseded:   a successor theory reproduces every borne-out prediction AND
+                  covers a standing challenge this one cannot.
+    internal_rule: internal-origin theories need independent external evidence to
+                   reach corroborated — coherence never suffices.
+-->
+
+---
+
+## 5. `evidence_source` — where support/challenge evidence comes from
+
+    evidence_source: research        # local | research
+
+<!-- `research` (recommended) when rasa.module.research is mounted: every
+     Support/Tension pointer and every challenge cites a research finding
+     ([[topic]]#F#). `local` when research is absent: evidence degrades to inline
+     prose in the theory node, which still stands on its own. Auto-upgrades to
+     `research` when the module is detected. -->
+
+---
+
+## 6. `promotion_target` — where a corroborated theory graduates (optional)
+
+**Optional.** When a theory reaches `corroborated`, its pattern may graduate into
+your project's durable layer. Name that target here; leave empty to keep
+corroborated theories in `theories/`. When `rasa.module.research` is mounted,
+graduation defers to `/research conclude`.
+
+    promotion_target:
+      # kind:   <domain-content | notes-decision | canon | other>
+      # path:   <where it lands, e.g. content/framework/, notes/DECISIONS.md, canon/…>
+      # note:   <anything the graduation step should know>
+
+<!-- Common targets (pick what fits; delete the rest):
+
+  # Reference material the domain ships — a corroborated pattern becomes a
+  # framework chapter. (rasa.domain.proverbs' default.)
+  promotion_target:
+    kind: domain-content
+    path: content/framework/
+
+  # A rasa.module.notes decision — "so we now hold X."
+  promotion_target:
+    kind: notes-decision
+    path: notes/DECISIONS.md
+-->
+
+---
+
+## 7. `promotion_criteria` — the graduation bar (optional)
+
+Overrides the default. Use it to encode a hard gate.
+
+    promotion_criteria:
+      # - <your project's bar for graduating a corroborated theory>
+
+<!-- Example (this workspace): a pattern may not graduate to canon until a canon
+     *task* exists — so graduation must refuse and point at the task workflow:
+     promotion_criteria:
+       - Graduation to canon/ requires an open canon task first (see canon/tasks/).
+-->
+
+---
+
+## 8. Sibling modules present (optional)
+
+If these are mounted, the skills use them; if not, they degrade gracefully.
+
+    siblings:
+      research: <present | absent>    # the evidence substrate (findings ↑, predictions ↓)
+      notes:    <present | absent>    # a graduation target for a corroborated theory
+      jobs:     <present | absent>    # scheduled due-theory / stale-theory sweep
